@@ -209,14 +209,21 @@ else
         if (result.Success && result.Data is not null)
         {
             selected = result.Data;
+            return;
         }
-        else
+
+        // The details endpoint failed: fall back to the data already loaded from the list.
+        var cached = Fleet.FindLocation(id);
+        if (cached is not null)
         {
-            selected = null;
-            detailsError = result.StatusCode == 404
-                ? "This location doesn't exist."
-                : result.ErrorMessage;
+            selected = cached;
+            return;
         }
+
+        selected = null;
+        detailsError = result.StatusCode == 404
+            ? "This location doesn't exist."
+            : result.ErrorMessage;
     }
 
     private Task RetryDetailsAsync() => Id is null ? Task.CompletedTask : LoadDetailsAsync(Id.Value);
