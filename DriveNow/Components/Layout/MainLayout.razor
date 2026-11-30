@@ -1,8 +1,6 @@
 ﻿@inherits LayoutComponentBase
-@inject ThemeService Theme
-@implements IDisposable
 
-<div class="dn-app @(Theme.IsDark ? "dn-dark" : "")">
+<div class="dn-app">
     <AuthorizeView>
         <Authorized>
             <NavMenu />
@@ -24,11 +22,3 @@
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
-
-@code {
-    protected override void OnInitialized() => Theme.OnChange += Refresh;
-
-    private void Refresh() => InvokeAsync(StateHasChanged);
-
-    public void Dispose() => Theme.OnChange -= Refresh;
-}
