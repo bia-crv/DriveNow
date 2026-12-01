@@ -6,8 +6,7 @@ public class AuthService
 {
     private static readonly List<(string Username, string Password, string DisplayName, string Role)> Users = new()
     {
-        ("admin", "admin123", "Bianca", "Admin"),
-        ("staff", "staff123", "Staff User", "Staff")
+        ("admin", "admin123", "Bianca", "Admin")
     };
 
     private readonly DriveNowAuthStateProvider _authProvider;

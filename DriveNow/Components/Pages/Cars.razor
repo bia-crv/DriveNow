@@ -108,12 +108,9 @@ else
                                 <button class="dn-action" title="Edit" aria-label="Edit @car.DisplayName" @onclick="() => OpenEdit(car)">
                                     <i class="bi bi-pencil"></i>
                                 </button>
-                                @if (isAdmin)
-                                {
-                                    <button class="dn-action dn-action-danger" title="Delete" aria-label="Delete @car.DisplayName" @onclick="() => AskDelete(car)">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                }
+                                <button class="dn-action dn-action-danger" title="Delete" aria-label="Delete @car.DisplayName" @onclick="() => AskDelete(car)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -152,12 +149,9 @@ else
                                     <button class="dn-action" title="Edit" aria-label="Edit @car.DisplayName" @onclick="() => OpenEdit(car)">
                                         <i class="bi bi-pencil"></i>
                                     </button>
-                                    @if (isAdmin)
-                                    {
-                                        <button class="dn-action dn-action-danger" title="Delete" aria-label="Delete @car.DisplayName" @onclick="() => AskDelete(car)">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    }
+                                    <button class="dn-action dn-action-danger" title="Delete" aria-label="Delete @car.DisplayName" @onclick="() => AskDelete(car)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
                                 </td>
                             </tr>
                         }
@@ -183,9 +177,6 @@ else
                     OnCancel="CancelDelete" />
 
 @code {
-    [CascadingParameter]
-    private Task<AuthenticationState>? AuthState { get; set; }
-
     private readonly (string Key, string Label)[] availabilityOptions =
     {
         ("all", "All"),
@@ -193,7 +184,6 @@ else
         ("unavailable", "Unavailable")
     };
 
-    private bool isAdmin;
     private bool isRefreshing;
     private bool showTable;
 
@@ -214,13 +204,6 @@ else
     protected override async Task OnInitializedAsync()
     {
         Fleet.OnChange += HandleFleetChanged;
-
-        if (AuthState is not null)
-        {
-            var state = await AuthState;
-            isAdmin = state.User.IsInRole("Admin");
-        }
-
         await Fleet.LoadAsync();
     }
 
